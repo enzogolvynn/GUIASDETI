@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guias de TI - Premium</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Arial', sans-serif; background:#fff; color:#ff007f; overflow-x:hidden; transition: background 0.4s, color 0.4s; }
+
+  header { text-align:center; padding:60px 20px; }
+  header h1 { font-size:3em; margin-bottom:15px; letter-spacing:1px; opacity:0; transform:translateY(-20px); transition: all 0.8s ease; }
+  header p { font-size:1.2em; color:#ff007f; opacity:0; transform:translateY(-20px); transition: all 0.8s ease 0.2s; }
+
+  .section-title { text-align:center; font-size:2em; margin:50px 0 30px; color:#ff007f; letter-spacing:0.5px; opacity:0; transform:translateY(20px); transition: all 0.8s ease; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; padding:0 20px; margin-bottom:50px; }
+  .card { background: rgba(255,0,127,0.05); padding:25px 20px; border-radius:18px; text-align:center; transition: transform 0.5s, box-shadow 0.5s, background 0.4s; color:#ff007f; cursor:pointer; opacity:0; transform:translateY(20px); }
+  .card:hover { transform:translateY(-15px) scale(1.02); box-shadow:0 20px 50px rgba(255,0,127,0.25); background: rgba(255,0,127,0.08); }
+  .card h3 { margin-bottom:20px; font-size:1.4em; }
+
+  button.tutorial-btn { padding:12px 25px; border:none; border-radius:12px; cursor:pointer; font-size:1em; font-weight:bold; background:#ff007f; color:#fff; transition: all 0.3s ease; }
+  button.tutorial-btn:hover { transform:scale(1.1); box-shadow:0 0 25px #ff007f; }
+
+  .modal { display:flex; opacity:0; pointer-events:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000; transition: opacity 0.5s; }
+  .modal.show { opacity:1; pointer-events:auto; }
+  .modal-content { position:relative; width:90%; max-width:850px; animation: fadeIn 0.5s ease forwards; }
+  .modal-content iframe { width:100%; height:480px; border:none; border-radius:15px; }
+  .close-modal { position:absolute; top:-15px; right:-15px; background:#ff007f; color:#fff; border:none; border-radius:50%; width:45px; height:45px; font-size:1.6em; cursor:pointer; transition:0.3s; }
+  .close-modal:hover { transform:scale(1.15); box-shadow:0 0 20px #ff007f; }
+
+  @keyframes fadeIn { from {opacity:0; transform:scale(0.9);} to {opacity:1; transform:scale(1);} }
+
+  footer { text-align:center; padding:30px; color:#ff007f; font-size:0.95em; margin-top:60px; border-top:1px solid rgba(255,0,127,0.2); opacity:0; transform:translateY(20px); transition: all 0.8s ease; }
+
+  .music-player { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(255,0,127,0.1); padding:12px 25px; border-radius:50px; display:flex; align-items:center; z-index:1000; box-shadow:0 8px 25px rgba(255,0,127,0.2); transition: all 0.3s ease; }
+  .music-player:hover { box-shadow:0 12px 40px rgba(255,0,127,0.3); }
+  .music-player audio { width:260px; outline:none; }
+
+  #modo { position:fixed; top:20px; right:25px; padding:12px 18px; border:none; border-radius:12px; background:#ff007f; color:#fff; cursor:pointer; z-index:1001; font-weight:bold; box-shadow:0 5px 20px rgba(255,0,127,0.3); transition: all 0.3s ease; }
+  #modo:hover { background:#e60073; transform:scale(1.05); }
+
+  body.escuro { background:#111; color:#ff79a6; }
+  body.escuro .card { background: rgba(255,0,127,0.2); }
+  body.escuro .music-player { background: rgba(255,0,127,0.2); }
+  body.escuro footer { border-top:1px solid rgba(255,0,127,0.3); }
+
+  .reveal { opacity:0; transform:translateY(20px); transition: all 0.8s ease; }
+  .reveal.active { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<button id="modo">🌙 Modo Escuro</button>
+
+<header>
+  <h1 class="reveal">Guias de TI - Premium</h1>
+  <p class="reveal">Aprenda e resolva problemas de TI de forma elegante e interativa</p>
+</header>
+
+<h2 class="section-title reveal">Redes</h2>
+<div class="cards">
+  <div class="card reveal">
+    <h3>Qual rede devo usar?</h3>
+    <button class="tutorial-btn" data-video="https://www.youtube.com/embed/VynQeXRXAJ8?rel=0">Abrir Tutorial</button>
+  </div>
+</div>
+
+<h2 class="section-title reveal">Impressoras</h2>
+<div class="cards">
+  <div class="card reveal">
+    <h3>Configuração de Impressora</h3>
+    <button class="tutorial-btn" data-video="https://www.youtube.com/embed/25jO5V7iiro?rel=0">Abrir Tutorial</button>
+  </div>
+</div>
+
+<h2 class="section-title reveal">Aplicativos</h2>
+<div class="cards">
+  <div class="card reveal">
+    <h3>Solução de problemas no Microsoft Teams</h3>
+    <button class="tutorial-btn" data-video="https://www.youtube.com/embed/R9N2o6cFzy8?rel=0">Abrir Tutorial</button>
+  </div>
+  <div class="card reveal">
+    <h3>Correção de problemas no Outlook</h3>
+    <button class="tutorial-btn" data-video="https://www.youtube.com/embed/W4Dpijem5V0?rel=0">Abrir Tutorial</button>
+  </div>
+</div>
+
+<h2 class="section-title reveal">Hardware / Notebook</h2>
+<div class="cards">
+  <div class="card reveal">
+    <h3>Como resolver travamentos leves em notebooks</h3>
+    <button class="tutorial-btn" data-video="https://www.youtube.com/embed/pLfliK47VNs?rel=0">Abrir Tutorial</button>
+  </div>
+</div>
+
+<footer class="reveal">
+  &copy; 2025 Guias de TI - Todos os direitos reservados.
+</footer>
+
+<div class="modal" id="videoModal">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <iframe src="" allowfullscreen></iframe>
+  </div>
+</div>
+
+<div class="music-player">
+  <audio controls autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<audio id="clickSound">
+  <source src="https://freesound.org/data/previews/522/522940_3873998-lq.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const btnModo = document.getElementById('modo');
+  btnModo.addEventListener('click', () => {
+    document.body.classList.toggle('escuro');
+    btnModo.textContent = document.body.classList.contains('escuro') ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+  });
+
+  const clickSound = document.getElementById('clickSound');
+  const tutorialBtns = document.querySelectorAll('.tutorial-btn');
+  const modal = document.getElementById('videoModal');
+  const modalIframe = modal.querySelector('iframe');
+  const closeBtn = modal.querySelector('.close-modal');
+
+  tutorialBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      clickSound.currentTime=0; clickSound.play();
+      modal.classList.add('show');
+      modalIframe.src = btn.dataset.video;
+    });
+  });
+
+  closeBtn.addEventListener('click',()=>{
+    clickSound.currentTime=0; clickSound.play();
+    modal.classList.remove('show');
+    modalIframe.src='';
+  });
+
+  window.addEventListener('click', e=>{
+    if(e.target===modal){ 
+      modal.classList.remove('show'); 
+      modalIframe.src=''; 
+    }
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const scrollReveal = () => {
+    const windowHeight = window.innerHeight;
+    reveals.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if(elementTop < windowHeight - 50){
+        el.classList.add('active');
+      }
+    });
+  };
+  window.addEventListener('DOMContentLoaded', scrollReveal);
+  window.addEventListener('scroll', scrollReveal);
+</script>
+
+</body>
+</html>
